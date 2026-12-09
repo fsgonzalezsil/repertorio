@@ -1,0 +1,61 @@
+REPERTÓRIO NO CELULAR (ANDROID E IPHONE)
+"Do ensaio ao show, mesmo sem internet."
+========================================
+
+⚠ IMPORTANTE: o Chrome e o Safari só instalam o app se ele for aberto por um endereço
+  que começa com https:// . Se você abrir o index.html direto no celular (pelo
+  gerenciador de arquivos, WhatsApp, Drive etc.), aparece "não é possível instalar o app".
+  Faça o PASSO 1 abaixo uma vez e abra sempre pelo endereço https.
+No celular, o Repertório é um "app da web instalável": você coloca esta pasta num
+endereço da internet UMA vez, abre o link no celular e escolhe "Adicionar à tela
+inicial". A partir daí ele ganha ícone, abre em tela cheia e funciona SEM internet.
+Suas cifras ficam guardadas só no aparelho — nada é enviado para a internet.
+
+PASSO 1 — COLOCAR A PASTA NA INTERNET (grátis, uma vez só)
+Opção A: GitHub Pages
+  1. Crie uma conta grátis em github.com
+  2. Clique em "New repository", dê o nome "repertorio", marque "Public" e crie.
+  3. Clique em "uploading an existing file" e arraste TODO o conteúdo desta pasta
+     (index.html, manifest.webmanifest, sw.js e a pasta icons). Clique em "Commit changes".
+  4. Vá em Settings > Pages. Em "Branch" escolha "main" e "/ (root)" e clique em Save.
+  5. Em 1 ou 2 minutos aparece o endereço, algo como:
+     https://SEU-USUARIO.github.io/repertorio/
+  6. Confira: abra  https://SEU-USUARIO.github.io/repertorio/manifest.webmanifest
+     no navegador. Se aparecer um texto começando com {  "name": "Repertório...,
+     está tudo certo. Se der erro 404, faltou enviar algum arquivo (envie também a
+     pasta icons — dá para arrastar a pasta inteira na página de upload).
+Opção B: Netlify
+  1. Crie uma conta grátis em netlify.com
+  2. Em "Sites", arraste esta pasta inteira para a área "Deploy manually".
+  3. Ele mostra o endereço (dá para trocar o nome em "Site configuration").
+
+PASSO 2 — INSTALAR NO CELULAR
+  Android (Chrome): abra o endereço https > toque no botão "📲" no topo do app
+                    (ou menu ⋮ > "Instalar app").
+  iPhone (Safari):  abra o endereço > botão Compartilhar (quadrado com seta) >
+                    "Adicionar à Tela de Início" > Adicionar.
+  Abra o app uma vez com internet. Depois disso ele funciona offline.
+
+PASSAR CIFRAS DO COMPUTADOR PARA O CELULAR (e vice-versa)
+  - No computador: "Fazer backup" e envie o arquivo para você (WhatsApp, e-mail, Drive).
+    No celular: "Restaurar backup" e escolha o arquivo.
+  - Ou, para músicas avulsas: no celular use "Importar arquivo" e escolha os .txt
+    (dá para selecionar vários de uma vez).
+  - No celular, "Fazer backup" e "⇩ .txt" abrem a tela de compartilhar do aparelho.
+
+DICAS
+  - Use o "Modo palco" (botão ⛶) no ensaio e no show: fica só a cifra na tela.
+  - Faça backup de vez em quando: se você apagar o app, as cifras dele são apagadas junto.
+
+ATUALIZAR O APP NO FUTURO
+  Substitua os arquivos no GitHub/Netlify pela versão nova e troque, no arquivo sw.js,
+  a linha  const CACHE = 'repertorio-v5'  por  'repertorio-v6'  (v7, v8...). Os celulares
+  pegam a versão nova sozinhos na próxima vez que abrirem o app com internet.
+
+SE VOCÊ JÁ TINHA INSTALADO O "CIFRÁRIO" NO CELULAR
+  Faça "Fazer backup" no app antigo antes, envie o arquivo para você e, no Repertório,
+  use "Restaurar backup". Depois pode remover o app antigo da tela inicial.
+
+TRAZER CIFRAS NO CELULAR
+  Copie o texto da cifra no site e cole em "+ Nova cifra". (A busca automática pelo
+  link e o navegador do Repertório funcionam nos programas de Windows e Mac.)
