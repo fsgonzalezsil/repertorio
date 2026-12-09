@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Repertório">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121417'/%3E%3Cpath d='M24 46V16l22-5v29' stroke='%23f0a23b' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23f0a23b'/%3E%3Ccircle cx='40' cy='41' r='7' fill='%23f0a23b'/%3E%3C/svg%3E">
 <title>Repertório — Do ensaio ao show, mesmo sem internet</title>
 <style>
@@ -1392,7 +1392,7 @@ load().then(()=>{
   if(!DESKTOP&&/^https?:$/.test(location.protocol)){ // versão instalável (Android/iPhone)
     const add=(tag,attrs)=>{const el=document.createElement(tag);Object.assign(el,attrs);document.head.appendChild(el)};
     if(!document.querySelector('link[rel=manifest]'))add('link',{rel:'manifest',href:'manifest.webmanifest'});
-    if(!document.querySelector('link[rel=apple-touch-icon]'))add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});
+    if(!document.querySelector('link[rel=apple-touch-icon]'))add('link',{rel:'apple-touch-icon',href:'apple-touch-icon.png'});
     if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
     try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   }
