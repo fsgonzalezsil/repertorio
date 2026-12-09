@@ -8,6 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Repertório">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121417'/%3E%3Cpath d='M24 46V16l22-5v29' stroke='%23f0a23b' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23f0a23b'/%3E%3Ccircle cx='40' cy='41' r='7' fill='%23f0a23b'/%3E%3C/svg%3E">
 <title>Repertório — Do ensaio ao show, mesmo sem internet</title>
 <style>
@@ -51,7 +53,7 @@ aside{border-right:1px solid var(--line);background:var(--panel);display:flex;fl
 #viewSel{width:100%;font-weight:600}
 .set-tools{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .set-tools button{font-size:12px;padding:5px 8px}
-.set-tools[hidden],#browseBtn[hidden],#browseBtn2[hidden],#folderBtn[hidden]{display:none!important}
+.set-tools[hidden],#installBtn[hidden],#browseBtn[hidden],#browseBtn2[hidden],#folderBtn[hidden]{display:none!important}
 .song-item.set{display:flex;align-items:center;gap:8px;padding:7px 8px}
 .song-item .num{font-family:var(--mono);color:var(--accent);font-weight:700;min-width:20px;text-align:right}
 .song-item .info{flex:1;min-width:0}
@@ -249,6 +251,7 @@ body.stage #sheetWrap{padding:8px 16px 24px}
     </nav>
     <div class="spacer"></div>
     <button class="ghost" id="themeBtn" title="Tema claro/escuro"><span class="desk">Tema claro/escuro</span><span class="mob">◐</span></button>
+    <button id="installBtn" hidden title="Instalar o Repertório na tela inicial">📲<span class="desk"> Instalar app</span></button>
     <button class="primary" id="stageBtn" title="Só a cifra na tela inteira (Esc para sair)">⛶<span class="desk"> Modo palco</span></button>
   </header>
 
@@ -1360,17 +1363,40 @@ function showPitch(midiF){
   $('#strings').querySelectorAll('button[data-m]').forEach(b=>b.classList.toggle('near',+b.dataset.m===target));
 }
 
+/* ===== instalar no celular ===== */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('#installBtn');if(b)b.hidden=false});
+window.addEventListener('appinstalled',()=>{const b=$('#installBtn');if(b)b.hidden=true;toast('✓ Repertório instalado! Ele está na tela inicial do celular.')});
+function setupInstall(){
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone)return;
+  const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const secure=location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  $('#installBtn').onclick=async()=>{
+    if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;$('#installBtn').hidden=r.outcome==='accepted'}
+    else if(ios)toast('No iPhone: toque em <b>Compartilhar</b> (quadrado com seta) e depois em <b>Adicionar à Tela de Início</b>.',0);
+    else toast('No Chrome: toque no menu <b>⋮</b> e escolha <b>Instalar app</b> (ou "Adicionar à tela inicial").',0);
+  };
+  if(phone&&!secure){
+    toast('<b>Para instalar o Repertório no celular</b>, ele precisa ser aberto por um endereço <b>https://</b> (por exemplo, GitHub Pages). Aberto direto do arquivo, como agora, o Chrome mostra "não é possível instalar". O passo a passo está no arquivo COMO-INSTALAR-NO-CELULAR.txt. Enquanto isso, dá para usar normalmente por aqui.',0);
+    return;
+  }
+  if(phone&&secure&&ios)$('#installBtn').hidden=false;
+}
+
 /* ============================== Início ============================== */
 load().then(()=>{
   document.body.classList.toggle('light',settings.theme==='light');applyChrome();
   buildTuner();renderList();renderSong();
   if(!DESKTOP&&/^https?:$/.test(location.protocol)){ // versão instalável (Android/iPhone)
     const add=(tag,attrs)=>{const el=document.createElement(tag);Object.assign(el,attrs);document.head.appendChild(el)};
-    add('link',{rel:'manifest',href:'manifest.webmanifest'});
-    add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});
+    if(!document.querySelector('link[rel=manifest]'))add('link',{rel:'manifest',href:'manifest.webmanifest'});
+    if(!document.querySelector('link[rel=apple-touch-icon]'))add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});
     if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
     try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   }
+  if(!DESKTOP)setupInstall();
   if(DESKTOP){
     $('#browseBtn').hidden=false;$('#browseBtn2').hidden=false;
     $('#browseBtn').onclick=()=>{document.body.classList.remove('drawer');openInnerBrowser('')};
